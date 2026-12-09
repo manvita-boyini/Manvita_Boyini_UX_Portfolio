@@ -9,3 +9,4 @@
   .project { grid-template-columns: 1fr; }
   .project.flip .meta { order: 0; }
 }
+.project:first-child { border-top: 0; }

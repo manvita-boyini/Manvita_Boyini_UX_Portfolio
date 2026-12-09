@@ -18,3 +18,4 @@
   .about { grid-template-columns: 1fr; }
   .about .portrait { max-width: 240px; }
 }
+.hero h1 { max-width: none; }
