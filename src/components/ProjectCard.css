@@ -4,6 +4,7 @@
 .role { font-size: 13px; margin: 6px 0 12px; }
 .project .ph { aspect-ratio: 4 / 3; border-radius: 8px; }
 .shot { width: 100%; height: auto; max-height: 480px; object-fit: contain; border-radius: 8px; }
+video.shot { aspect-ratio: 16 / 9; object-fit: cover; }
 
 @media (max-width: 760px) {
   .project { grid-template-columns: 1fr; }

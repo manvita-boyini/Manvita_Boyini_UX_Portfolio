@@ -1,7 +1,7 @@
-import clearpath from '../assets/images/clearpathvid.mp4'
-import slackAi from '../assets/images/slack-ai.webp'
+import clearpath from '../assets/images/clear2.mp4'
+import slackAi from '../assets/images/slack4.mp4'
 import aiMarketingTool from '../assets/images/ai-marketing-tool.webp'
-import scribblePet from '../assets/images/scribble-pet.webp'
+import scribblePet from '../assets/images/scribble2.mp4'
 
 export type Category = 'ai' | 'accessibility' | 'edtech' | 'wellness' | 'voice'
 
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'A navigation app that helps individuals with autism and learning disabilities travel safely through town. Coursework project from my second semester of grad school.',
-    image: { src: clearpath, alt: 'ClearPath navigation app demo', width: 1440, height: 1024 },
+    image: { src: clearpath, alt: 'ClearPath navigation app demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
   },
   {
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'Speculative design exploring privacy challenges in Slack AI for students, an important but overlooked user group, with privacy-conscious, trustworthy solutions.',
-    image: { src: slackAi, alt: 'Salesforce and Slack laptop mockup', width: 1000, height: 585 },
+    image: { src: slackAi, alt: 'Safety in Slack AI demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
   },
   {
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'An interactive game that helps artists learn a Wacom tablet, building muscle memory so the move into digital art feels less awkward.',
-    image: { src: scribblePet, alt: 'Scribble Pet game on a laptop with a Wacom tablet', width: 1000, height: 653 },
+    image: { src: scribblePet, alt: 'Scribble Pet game demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
   },
   {
