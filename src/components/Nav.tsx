@@ -1,13 +1,20 @@
+import type { MouseEvent } from 'react'
+import { scrollToSection } from '../parallax'
 import './Nav.css'
-
+const links = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'philosophy', label: 'Design Philosophy' },
+]
 export default function Nav() {
+  const go = (id: string) => (e: MouseEvent) => { e.preventDefault(); scrollToSection(id) }
   return (
     <nav aria-label="Primary">
       <span className="logo">Manvita Boyini</span>
       <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#philosophy">Design Philosophy</a></li>
+        {links.map((l) => (
+          <li key={l.id}><a href={`#${l.id}`} onClick={go(l.id)}>{l.label}</a></li>
+        ))}
       </ul>
     </nav>
   )
