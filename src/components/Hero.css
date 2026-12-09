@@ -47,9 +47,21 @@
 .hero h1 { max-width: none; }
 
 .badge-wrap { position: relative; }
-.hover-hint { position: absolute; right: calc(100% + 16px); top: 45%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; }
-.hover-hint svg { color: var(--sky); flex: none; transform: scaleX(-1); }
-.hover-hint span { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 22px; color: var(--sky); transform: rotate(-4deg); white-space: nowrap; }
-@media (hover: none), (max-width: 1200px) { .hover-hint { display: none; } }
+.hover-hint { position: absolute; right: calc(100% - 16px); top: calc(50% - 32px); display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; }
+.hover-hint svg { color: var(--sky); flex: none; width: 190px; height: auto; transform: scaleX(-1); }
+.hover-hint span { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 22px; color: var(--sky); transform: rotate(-4deg); white-space: nowrap; align-self: flex-start; }
+@media (hover: none), (max-width: 1300px) { .hover-hint { display: none; } }
 
 .badge-back-card .sticker { position: absolute; top: 4px; right: 12px; width: 60px; height: auto; margin: 0; transform: rotate(-8deg); filter: drop-shadow(0 0 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+/* Wiggle on load, then every 20s. Uses the `rotate` property so it stacks on the card's transform. */
+.badge { animation: badge-wiggle 20s ease-in-out .4s infinite; }
+@keyframes badge-wiggle {
+  0%, 4.8%, 100% { rotate: 0deg; }
+  0.9% { rotate: 4deg; }
+  1.8% { rotate: -4deg; }
+  2.7% { rotate: 3deg; }
+  3.6% { rotate: -2deg; }
+  4.2% { rotate: 1deg; }
+}
+.badge:hover, .badge:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
