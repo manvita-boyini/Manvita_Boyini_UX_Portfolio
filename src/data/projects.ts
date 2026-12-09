@@ -1,4 +1,4 @@
-import clearpath from '../assets/images/clearpath.webp'
+import clearpath from '../assets/images/clearpathvid.mp4'
 import slackAi from '../assets/images/slack-ai.webp'
 import aiMarketingTool from '../assets/images/ai-marketing-tool.webp'
 import scribblePet from '../assets/images/scribble-pet.webp'
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'A navigation app that helps individuals with autism and learning disabilities travel safely through town. Coursework project from my second semester of grad school.',
-    image: { src: clearpath, alt: 'ClearPath mobile app screens', width: 670, height: 699 },
+    image: { src: clearpath, alt: 'ClearPath navigation app demo', width: 1440, height: 1024 },
     ctaLabel: 'Read more',
   },
   {

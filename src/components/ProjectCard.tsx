@@ -12,7 +12,9 @@ export default function ProjectCard({ project: p }: { project: Project }) {
         <p>{p.description}</p>
         <Button href={p.href}>{p.ctaLabel}</Button>
       </div>
-      {p.image ? (
+      {p.image && /\.mp4(\?|$)/.test(p.image.src) ? (
+        <video className="shot" aria-label={p.image.alt} src={p.image.src} width={p.image.width} height={p.image.height} autoPlay muted loop playsInline preload="metadata" />
+      ) : p.image ? (
         <img className="shot" alt={p.image.alt} src={p.image.src} width={p.image.width} height={p.image.height} loading="lazy" />
       ) : (
         <div className="ph">Project image / mockup</div>
