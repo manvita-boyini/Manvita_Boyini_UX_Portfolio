@@ -6,7 +6,7 @@ export default function DesignPhilosophy() {
     <section className="philo" id="philosophy">
       <div className="label">02 — Design Philosophy</div>
       <h2>How I think about design</h2>
-      <p className="intro">{philosophy.intro}</p>
+      <p className="intro" data-parallax="0.03">{philosophy.intro}</p>
       <div className="video">
         <iframe
           src={`https://www.youtube.com/embed/${philosophy.videoId}`}

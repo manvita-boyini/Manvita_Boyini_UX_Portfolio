@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { scrollToSection } from '../parallax'
 
 interface Props {
   href?: string
@@ -12,8 +13,11 @@ interface Props {
 export default function Button({ href, children }: Props) {
   if (!href) return <span className="btn" data-placeholder="link">{children}</span>
   const external = /^https?:\/\//.test(href)
+  const onClick = href.startsWith('#')
+    ? (e: React.MouseEvent) => { e.preventDefault(); scrollToSection(href.slice(1)) }
+    : undefined
   return (
-    <a className="btn" href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <a className="btn" href={href} onClick={onClick} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
     </a>
   )
