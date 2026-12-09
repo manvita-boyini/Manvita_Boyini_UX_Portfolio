@@ -10,52 +10,46 @@
 .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 
 
-.about { display: grid; grid-template-columns: 440px 1fr; gap: 56px; align-items: center; }
-.badge { width: 440px; max-width: 100%; transform: translateX(-24px) rotate(-10deg) scale(1.15); perspective: 1200px; outline-offset: 12px; }
+.about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+.about-label { margin-top: 32px; margin-bottom: 12px; }
+.badge { width: 300px; transform: rotate(-2deg); perspective: 1200px; outline-offset: 12px; }
 .badge-inner { display: grid; transition: transform .7s cubic-bezier(.4, .2, .2, 1); transform-style: preserve-3d; }
 .badge:hover .badge-inner, .badge:focus-within .badge-inner { transform: rotateY(180deg); }
 .badge-face { grid-area: 1 / 1; padding: 14px; border-radius: 22px; background: rgba(232, 242, 249, .35); border: 1px solid rgba(232, 242, 249, .7); box-shadow: 0 18px 40px rgba(0,0,0,.25); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .badge-back { transform: rotateY(180deg); display: flex; flex-direction: column; }
-.badge-back-card { flex: 1; }
-.badge-back-card .badge-sub { line-height: 1.5; margin-top: 0; }
-.back-title { font-size: 28px; margin-bottom: 14px; }
-.hero .badge-back-card p { font-size: 12.5px; line-height: 1.5; margin: 8px 0 12px; }
-.back-fields { margin-bottom: 10px; }
-.barcode { height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
+.badge-back-card { flex: 1; display: flex; flex-direction: column; position: relative; }
+.back-title { font-size: 30px; margin-bottom: 14px; }
+.hero .badge-back-card p { font-size: 12.5px; line-height: 1.5; margin: 8px 0 14px; }
+.barcode { margin-top: auto; height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
 @media (prefers-reduced-motion: reduce) { .badge-inner { transition: none; } }
 .badge-clip { display: flex; align-items: center; justify-content: space-between; padding: 6px 18px 12px; }
 .badge-clip .hole { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); }
 .badge-clip .slot { width: 80px; height: 16px; border-radius: 8px; border: 2px solid rgba(255,255,255,.7); }
 .badge-card { background: #FBF8F0; padding: 16px; color: #111; font-family: "Courier New", ui-monospace, monospace; }
 .hero .badge-card * { color: #111; }
-.hero .badge-card .btn { color: #FBF8F0; }
 .badge-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .badge-title { font-family: "Inter", sans-serif; font-weight: 900; font-size: 34px; line-height: .92; letter-spacing: -.04em; }
 .badge-drop { font-size: 9px; letter-spacing: .08em; }
 .badge-sub { font-size: 9px; letter-spacing: .06em; margin: 10px 0 12px; padding: 4px 0; border-top: 1px dashed #111; border-bottom: 1px dashed #111; }
-.badge .portrait { grid-area: photo; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; border-radius: 0; display: block; border: 4px solid #fff; box-shadow: 0 0 0 1px #ddd; box-sizing: border-box; }
-.badge-front-card { display: grid; grid-template-columns: 1fr 150px; grid-template-areas: "top photo" "sub photo" "fields photo" "foot foot"; column-gap: 18px; align-items: start; }
-.badge-front-card .badge-top { grid-area: top; }
-.badge-front-card .badge-sub { grid-area: sub; margin: 8px 0 4px; }
-.badge-front-card .badge-fields { grid-area: fields; align-self: end; }
-.badge-front-card .badge-foot { grid-area: foot; margin-top: 4px; }
-.badge-fields { margin: 6px 0 12px; }
+.badge .portrait { width: 52%; margin: 0 auto; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 30%; border-radius: 0; display: block; border: 4px solid #fff; box-shadow: 0 0 0 1px #ddd; box-sizing: border-box; }
+.badge-fields { margin: 14px 0 12px; }
 .badge-fields > div { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px dashed #111; padding: 6px 0 2px; }
 .badge-fields dt { font-size: 8px; letter-spacing: .08em; text-transform: uppercase; width: 62px; flex: none; }
 .badge-fields dd { margin: 0; font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 19px; line-height: 1.1; }
 .badge-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-.badge-foot span { font-size: 7px; line-height: 1.4; max-width: 260px; }
+.badge-foot span { font-size: 6.5px; line-height: 1.4; max-width: 140px; }
 .badge-foot strong { font-size: 20px; letter-spacing: .02em; }
 @media (max-width: 760px) {
   .hero { padding: 48px 0 56px; }
   .about { grid-template-columns: 1fr; gap: 40px; justify-items: center; }
   .about > div:last-child { justify-self: stretch; }
-  .badge { transform: rotate(-4deg); }
 }
 .hero h1 { max-width: none; }
 
 .badge-wrap { position: relative; }
-.hover-hint { position: absolute; left: 70px; top: calc(100% + 40px); display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
-.hover-hint svg { color: var(--sky); flex: none; }
-.hover-hint span { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 24px; color: var(--sky); transform: rotate(-4deg); white-space: nowrap; padding-bottom: 4px; }
-@media (hover: none), (max-width: 760px) { .hover-hint { display: none; } }
+.hover-hint { position: absolute; right: calc(100% + 16px); top: 45%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; }
+.hover-hint svg { color: var(--sky); flex: none; transform: scaleX(-1); }
+.hover-hint span { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 22px; color: var(--sky); transform: rotate(-4deg); white-space: nowrap; }
+@media (hover: none), (max-width: 1200px) { .hover-hint { display: none; } }
+
+.badge-back-card .sticker { position: absolute; top: 4px; right: 12px; width: 60px; height: auto; margin: 0; transform: rotate(-8deg); filter: drop-shadow(0 0 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 3px 3px rgba(0,0,0,.3)); }

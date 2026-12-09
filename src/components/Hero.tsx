@@ -1,4 +1,5 @@
 import portrait from '../assets/images/portrait.webp'
+import sticker from '../assets/images/gumball.png'
 import Button from './Button'
 import './Hero.css'
 export default function Hero() {
@@ -14,7 +15,7 @@ export default function Hero() {
             <span className="slot" />
             <span className="hole" />
           </div>
-          <div className="badge-card badge-front-card">
+          <div className="badge-card">
             <div className="badge-top">
               <div className="badge-title">THE<br />DESIGNER</div>
               <div className="badge-drop">DROP : 26</div>
@@ -46,6 +47,7 @@ export default function Hero() {
                 inclusive solutions. My process involves breaking down issues into actionable tasks, so every decision
                 ties back to a clear user need and a measurable result.
               </p>
+              <img className="sticker" src={sticker} alt="" width={498} height={391} />
               <div className="barcode" aria-hidden="true" />
             </div>
           </div>
@@ -56,7 +58,7 @@ export default function Hero() {
             <path d="M118 88 C88 96 58 80 74 58 C88 40 108 58 88 70 C62 84 44 46 22 22" />
             <path d="M22 22 L40 25 M22 22 L26 40" />
           </svg>
-          <span>hover over me</span>
+          <span>hover over this</span>
         </div>
         </div>
         <div>
