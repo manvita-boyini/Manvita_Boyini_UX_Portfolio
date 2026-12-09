@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Commit on task completion",
+      "trigger": "PostTaskExec",
+      "description": "After a spec task finishes, commit the changes with a concise title and a short description.",
+      "action": {
+        "type": "agent",
+        "prompt": "A task was just completed. Commit the work now:\n1. Run `git status --short` and `git diff --stat`. If there are no changes, stop and do nothing.\n2. Stage only files changed for this task (git add <paths>). Do not stage unrelated changes, secrets, or .env files.\n3. Commit with a Conventional Commits title (type(scope): summary, imperative mood, max 72 chars) and a body of 1-3 short lines or bullets explaining what changed and why. Use multiple -m flags.\n4. Do not push, amend, or rewrite history. Report the commit hash and title in one line."
+      }
+    }
+  ]
+}

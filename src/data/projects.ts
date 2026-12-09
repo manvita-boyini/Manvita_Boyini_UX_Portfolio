@@ -1,0 +1,122 @@
+import clearpath from '../assets/images/clearpath.webp'
+import slackAi from '../assets/images/slack-ai.webp'
+import aiMarketingTool from '../assets/images/ai-marketing-tool.webp'
+import scribblePet from '../assets/images/scribble-pet.webp'
+
+export type Category = 'ai' | 'accessibility' | 'edtech' | 'wellness' | 'voice'
+
+export const categories: { id: Category; label: string }[] = [
+  { id: 'ai', label: 'AI' },
+  { id: 'accessibility', label: 'Accessibility' },
+  { id: 'edtech', label: 'EdTech' },
+  { id: 'wellness', label: 'Wellness' },
+  { id: 'voice', label: 'Voice Interaction' },
+]
+
+export interface ProjectImage {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+export interface Project {
+  /** URL slug. A future case-study route would be /projects/:slug */
+  slug: string
+  category: Category
+  tag: string
+  title: string
+  role: string
+  description: string
+  /** Omit while the image is missing; a placeholder box is shown instead. */
+  image?: ProjectImage
+  /** Mirror the layout (image left, text right on desktop). */
+  flip?: boolean
+  ctaLabel: string
+  /** PLACEHOLDER: set to a route or URL once the case study exists. */
+  href?: string
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'clearpath',
+    category: 'accessibility',
+    tag: 'Accessibility by Design · Mobile App Case Study',
+    title: 'ClearPath',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'A navigation app that helps individuals with autism and learning disabilities travel safely through town. Coursework project from my second semester of grad school.',
+    image: { src: clearpath, alt: 'ClearPath mobile app screens', width: 670, height: 699 },
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'safety-in-slack-ai',
+    category: 'ai',
+    tag: 'Safety by Design · Sponsored by Salesforce',
+    title: 'Safety in Slack AI',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'Speculative design exploring privacy challenges in Slack AI for students, an important but overlooked user group, with privacy-conscious, trustworthy solutions.',
+    image: { src: slackAi, alt: 'Salesforce and Slack laptop mockup', width: 1000, height: 585 },
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'ai-marketing-tool',
+    category: 'ai',
+    tag: 'Generative AI Design · Live Project',
+    title: 'AI Marketing Tool',
+    role: 'Role: UX Designer, UI Designer, Product Owner',
+    description:
+      'A creator-first AI platform that lets Gen Z users generate images, video and text for social and marketing posts in one unified workflow.',
+    image: {
+      src: aiMarketingTool,
+      alt: 'AI marketing tool on a laptop showing a personalized content sign-up screen',
+      width: 1000,
+      height: 563,
+    },
+    flip: true,
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'scribble-pet',
+    category: 'edtech',
+    tag: 'Educational Game Design · Interactive Game',
+    title: 'Scribble Pet',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'An interactive game that helps artists learn a Wacom tablet, building muscle memory so the move into digital art feels less awkward.',
+    image: { src: scribblePet, alt: 'Scribble Pet game on a laptop with a Wacom tablet', width: 1000, height: 653 },
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'sleepy',
+    category: 'wellness',
+    tag: 'Wellness by Design · Mobile App Case Study',
+    title: 'Sleepy',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'A mobile app that helps users ease their body and mind for bedtime with calming melodies, guided meditations and exercises. An individual case study done before grad school.',
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'storykia',
+    category: 'voice',
+    tag: 'Voice Interaction Design · Voice-Based Kiosk Case Study',
+    title: 'Storykia',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'An interactive kiosk for an art museum that blends holographic and voice-activated design into an immersive experience. Coursework project from my first semester of grad school.',
+    ctaLabel: 'Read more',
+  },
+  {
+    slug: 'makey-makey-interactive-clothing',
+    category: 'voice',
+    tag: 'Voice Interaction Design · Prototype',
+    title: 'Makey Makey Interactive Clothing',
+    role: 'Role: UX Designer, UX Researcher',
+    description:
+      'Using Makey Makey as a prototyping tool, we built an interactive cardigan that plays music when its buttons are pressed, so the tunes are stitched into the fabric itself.',
+    flip: true,
+    ctaLabel: 'See more',
+  },
+]

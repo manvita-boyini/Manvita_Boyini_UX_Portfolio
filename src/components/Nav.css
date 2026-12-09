@@ -1,0 +1,7 @@
+nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+nav .logo { font-weight: 700; letter-spacing: .02em; }
+nav ul { display: flex; gap: 24px; list-style: none; padding: 0; color: var(--mute); }
+
+@media (max-width: 760px) {
+  nav ul { display: none; }
+}
