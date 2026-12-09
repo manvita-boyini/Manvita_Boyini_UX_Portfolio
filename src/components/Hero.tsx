@@ -5,13 +5,15 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="about" id="about">
-        <div className="badge" aria-label="Designer ID card for Manvita Boyini">
+        <div className="badge" tabIndex={0} aria-label="Designer ID card for Manvita Boyini. Hover to flip.">
+         <div className="badge-inner">
+          <div className="badge-face badge-front">
           <div className="badge-clip" aria-hidden="true">
             <span className="hole" />
             <span className="slot" />
             <span className="hole" />
           </div>
-          <div className="badge-card">
+          <div className="badge-card badge-front-card">
             <div className="badge-top">
               <div className="badge-title">THE<br />DESIGNER</div>
               <div className="badge-drop">DROP : 26</div>
@@ -28,10 +30,29 @@ export default function Hero() {
               <strong>UX-26</strong>
             </div>
           </div>
+          </div>
+          <div className="badge-face badge-back">
+            <div className="badge-clip" aria-hidden="true">
+              <span className="hole" />
+              <span className="slot" />
+              <span className="hole" />
+            </div>
+            <div className="badge-card badge-back-card">
+              <div className="badge-title back-title">DESIGNER<br />CLEARANCE</div>
+              <div className="badge-sub">ACCESS: ACCESSIBLE · SAFE · TRUSTWORTHY</div>
+              <dl className="badge-fields back-fields">
+                <div><dt>Club</dt><dd>Cool Designers Club</dd></div>
+                <div><dt>Role</dt><dd>President</dd></div>
+                <div><dt>Base</dt><dd>Houston, TX</dd></div>
+              </dl>
+              <div className="barcode" aria-hidden="true" />
+            </div>
+          </div>
+         </div>
         </div>
         <div>
-          <div className="label">Safety in AI · Generative AI · Accessibility · EdTech · Gamification · Onboarding</div>
           <h1>Manvita Boyini is a Product Designer creating accessible, safe and trustworthy AI and EdTech experiences</h1>
+          <div className="label">Safety in AI · Generative AI · Accessibility · EdTech · Gamification · Onboarding</div>
           <div className="label about-label">About</div>
           <p>
             I’m a product designer based in Houston who enjoys turning complex user problems into logical, inclusive
