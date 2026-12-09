@@ -11,7 +11,6 @@
 
 
 .about { display: grid; grid-template-columns: 440px 1fr; gap: 56px; align-items: center; }
-.about-label { margin-top: 32px; margin-bottom: 12px; }
 .badge { width: 440px; max-width: 100%; transform: translateX(-24px) rotate(-10deg) scale(1.15); perspective: 1200px; outline-offset: 12px; }
 .badge-inner { display: grid; transition: transform .7s cubic-bezier(.4, .2, .2, 1); transform-style: preserve-3d; }
 .badge:hover .badge-inner, .badge:focus-within .badge-inner { transform: rotateY(180deg); }
@@ -19,7 +18,8 @@
 .badge-back { transform: rotateY(180deg); display: flex; flex-direction: column; }
 .badge-back-card { flex: 1; }
 .badge-back-card .badge-sub { line-height: 1.5; margin-top: 0; }
-.back-title { font-size: 28px; }
+.back-title { font-size: 28px; margin-bottom: 14px; }
+.hero .badge-back-card p { font-size: 12.5px; line-height: 1.5; margin: 8px 0 12px; }
 .back-fields { margin-bottom: 10px; }
 .barcode { height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
 @media (prefers-reduced-motion: reduce) { .badge-inner { transition: none; } }
@@ -53,3 +53,9 @@
   .badge { transform: rotate(-4deg); }
 }
 .hero h1 { max-width: none; }
+
+.badge-wrap { position: relative; }
+.hover-hint { position: absolute; left: 70px; top: calc(100% + 40px); display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+.hover-hint svg { color: var(--sky); flex: none; }
+.hover-hint span { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 24px; color: var(--sky); transform: rotate(-4deg); white-space: nowrap; padding-bottom: 4px; }
+@media (hover: none), (max-width: 760px) { .hover-hint { display: none; } }
