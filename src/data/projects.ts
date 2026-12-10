@@ -3,6 +3,8 @@ import slackAi from '../assets/images/slack4.mp4'
 import aiMarketingTool from '../assets/images/cloud2.mp4'
 import sleepy from '../assets/images/sleep.mp4'
 import scribblePet from '../assets/images/scribble2.mp4'
+import makey from '../assets/images/makey.avif'
+import storykia from '../assets/images/storykia.gif'
 
 export type Category = 'ai' | 'accessibility' | 'edtech' | 'wellness' | 'voice'
 
@@ -104,10 +106,11 @@ export const projects: Project[] = [
     slug: 'storykia',
     category: 'voice',
     tag: 'Voice Interaction Design · Voice-Based Kiosk Case Study',
-    title: 'Storykia',
+    title: 'VUI Museum Kiosk',
     role: 'Role: UX Designer, UX Researcher',
     description:
       'An interactive kiosk for an art museum that blends holographic and voice-activated design into an immersive experience. Coursework project from my first semester of grad school.',
+    image: { src: storykia, alt: 'Storykia kiosk demo', width: 1194, height: 834 },
     ctaLabel: 'Read more',
   },
   {
@@ -118,6 +121,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'Using Makey Makey as a prototyping tool, we built an interactive cardigan that plays music when its buttons are pressed, so the tunes are stitched into the fabric itself.',
+    image: { src: makey, alt: 'Makey Makey interactive cardigan', width: 894, height: 898 },
     flip: true,
     ctaLabel: 'See more',
   },
