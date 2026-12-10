@@ -92,6 +92,17 @@ export const projects: Project[] = [
     ctaLabel: 'Read more',
   },
   {
+    slug: 'promisepath',
+    category: 'edtech',
+    tag: 'Elearning Platform · Live Project',
+    title: 'PromisePath',
+    role: 'Role: Product Designer, Product Owner',
+    description:
+      'PromisePath is an accessible K–12 e-learning platform empowering students experiencing homelessness with academic education and social-emotional learning (SEL) opportunities, regardless of their circumstances.',
+    flip: true,
+    ctaLabel: 'Read more',
+  },
+  {
     slug: 'sleepy',
     category: 'wellness',
     tag: 'Wellness by Design · Mobile App Case Study',
