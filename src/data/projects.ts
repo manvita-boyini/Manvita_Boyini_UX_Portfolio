@@ -1,6 +1,7 @@
 import clearpath from '../assets/images/clear2.mp4'
 import slackAi from '../assets/images/slack4.mp4'
-import aiMarketingTool from '../assets/images/ai-marketing-tool.webp'
+import aiMarketingTool from '../assets/images/cloud2.mp4'
+import sleepy from '../assets/images/sleep.mp4'
 import scribblePet from '../assets/images/scribble2.mp4'
 
 export type Category = 'ai' | 'accessibility' | 'edtech' | 'wellness' | 'voice'
@@ -70,9 +71,9 @@ export const projects: Project[] = [
       'A creator-first AI platform that lets Gen Z users generate images, video and text for social and marketing posts in one unified workflow.',
     image: {
       src: aiMarketingTool,
-      alt: 'AI marketing tool on a laptop showing a personalized content sign-up screen',
-      width: 1000,
-      height: 563,
+      alt: 'AI marketing tool demo',
+      width: 1920,
+      height: 1080,
     },
     flip: true,
     ctaLabel: 'Read more',
@@ -96,6 +97,7 @@ export const projects: Project[] = [
     role: 'Role: UX Designer, UX Researcher',
     description:
       'A mobile app that helps users ease their body and mind for bedtime with calming melodies, guided meditations and exercises. An individual case study done before grad school.',
+    image: { src: sleepy, alt: 'Sleepy app demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
   },
   {
