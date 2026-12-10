@@ -1,12 +1,13 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import hero from '../assets/images/clearpath/42f32fd5.png'
 import problem from '../assets/images/clearpath/432bb374.png'
-import process from '../assets/images/clearpath/18556fb1.jpg'
-import venn from '../assets/images/clearpath/a6f7a707.jpg'
-import int1 from '../assets/images/clearpath/ca688440.jpg'
+import process from '../assets/images/clearpath/18556fb1.png'
+import int1a from '../assets/images/clearpath/int1a.jpg'
+import int1b from '../assets/images/clearpath/int1b.jpg'
+import int1c from '../assets/images/clearpath/int1c.jpg'
+import int1d from '../assets/images/clearpath/int1d.jpg'
 import int2 from '../assets/images/clearpath/4849617f.png'
 import int3 from '../assets/images/clearpath/e8884f40.jpg'
-import int4 from '../assets/images/clearpath/7e9d171c.png'
 import aff1 from '../assets/images/clearpath/34299ffc.png'
 import aff2 from '../assets/images/clearpath/e6513d6f.png'
 import aff3 from '../assets/images/clearpath/c18a737a.png'
@@ -74,7 +75,7 @@ export default function ClearPathPage() {
           <div><span>Scope</span>Product design<br />User research</div>
           <div><span>My role</span>Concept lead,<br />interaction prototyping</div>
         </div>
-        <Img src={hero} alt="ClearPath Navigation App cover" style={{ marginTop: 40, borderRadius: 24 }} />
+        <Img src={hero} alt="ClearPath Navigation App cover" style={{ marginTop: 40 }} />
       </header>
 
       <div className="cp-lay">
@@ -120,7 +121,7 @@ export default function ClearPathPage() {
             <p className="cp-eb">Core flows</p>
             <h2>Four flows that build confidence before, during, and after a trip.</h2>
             <Img src={themes} alt="Three themes of the final design" style={{ margin: '12px 0' }} />
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))' }}>
+            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(2,minmax(0,260px))', justifyContent: 'space-between', gap: '40px 20px' }}>
               {([
                 [onb, 'Personalize', 'Toggle sensory filters and add peers for location sharing. The UI stays minimal to avoid overstimulation.'],
                 [sched, 'Plan ahead', 'Schedule days and trips for predictability. See key info for the chosen date and time.'],
@@ -136,15 +137,20 @@ export default function ClearPathPage() {
             <p className="cp-eb">Research</p>
             <h2>We interviewed 5 people and studied what exists today.</h2>
             <p className="cp-l">We scoped to ASD Level 1: high-functioning, mobile, and living with learning disabilities. We asked about daily navigation, the apps people use, and the tricks that help.</p>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
-              <Img src={venn} alt="Venn diagram of the target user group" /><Img src={process} alt="Double Diamond design process" style={{ background: '#fff' }} />
+            <Img src={process} alt="Double Diamond design process" style={{ margin: '28px 0' }} />
+            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}>
+              <Img src={int1a} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
+              <Img src={int1b} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
+              <Img src={int1c} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
+              <Img src={int1d} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
+              <Img src={int2} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
+              <Img src={int3} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
             </div>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))' }}><Img src={int1} alt="Interview with a user" /><Img src={int2} alt="Interview with a user" /><Img src={int3} alt="Interview with a user" /><Img src={int4} alt="Interview with a user and an expert" /></div>
             <h3>An affinity map turned research into themes.</h3>
             <p className="cp-l">Built from primary research (users and an expert) and secondary research (papers and documentaries).</p>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
-              <Img src={aff1} alt="Affinity map: spatial perception" /><Img src={aff2} alt="Affinity map: social behavior" /><Img src={aff3} alt="Affinity map: routines and learning" /><Img src={needs} alt="User needs diagram" style={{ background: '#fff' }} />
-            </div>
+              <Img src={aff1} alt="Affinity map: spatial perception" style={{ borderRadius: 0 }} /><Img src={aff2} alt="Affinity map: social behavior" style={{ borderRadius: 0 }} /><Img src={aff3} alt="Affinity map: routines and learning" style={{ borderRadius: 0 }} /></div>
+            <Img src={needs} alt="User needs diagram" style={{ margin: '28px auto', maxWidth: 660 }} />
             <h3>Market analysis: therapy tools, not travel tools.</h3>
             <Trio items={[
               ['Brain Power', 'Empowered Brain runs on AR smart glasses with real-time feedback for social skills.'],
