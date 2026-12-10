@@ -51,6 +51,7 @@ export const projects: Project[] = [
       'A navigation app that helps individuals with autism and learning disabilities travel safely through town. Coursework project from my second semester of grad school.',
     image: { src: clearpath, alt: 'ClearPath navigation app demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
+    href: '#/projects/clearpath',
   },
   {
     slug: 'safety-in-slack-ai',

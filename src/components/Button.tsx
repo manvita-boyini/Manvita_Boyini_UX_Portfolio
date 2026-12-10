@@ -13,7 +13,7 @@ interface Props {
 export default function Button({ href, children }: Props) {
   if (!href) return <span className="btn" data-placeholder="link">{children}</span>
   const external = /^https?:\/\//.test(href)
-  const onClick = href.startsWith('#')
+  const onClick = href.startsWith('#') && !href.startsWith('#/')
     ? (e: React.MouseEvent) => { e.preventDefault(); scrollToSection(href.slice(1)) }
     : undefined
   return (
