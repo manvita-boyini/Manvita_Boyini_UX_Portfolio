@@ -45,7 +45,7 @@ const Trio = ({ items }: { items: Item[] }) => (
   </div>
 )
 const More = ({ children }: { children: ReactNode }) => (
-  <details className="cp-more"><summary>Read the full details</summary><p>{children}</p></details>
+  <div className="cp-more"><p>{children}</p></div>
 )
 
 export default function ClearPathPage() {
@@ -62,13 +62,13 @@ export default function ClearPathPage() {
   return (
     <div className="cp-pg">
       <div className="cp-top">
-        <span><a href="#projects" onClick={toHome}>Work</a> / <b>ClearPath</b></span>
+        <span><a href="#projects" onClick={toHome}>Projects</a> / <b>ClearPath</b></span>
         <span>Manvita Boyini</span>
       </div>
 
       <header className="cp-hero">
         <span className="cp-chip">Accessibility · Mobile · AR</span>
-        <h1>Navigation that shows the way for people with autism</h1>
+        <h1>Navigation designed to make wayfinding more accessible and inclusive</h1>
         <div className="cp-meta">
           <div><span>Collaborators</span>Falak Khurmi<br />Prangan Kashyap<br />Shreya Kohli</div>
           <div><span>Timeline</span>6 weeks</div>
@@ -86,32 +86,31 @@ export default function ClearPathPage() {
           <section className="cp-sec" id="overview" style={{ paddingTop: 8 }}>
             <p className="cp-eb">Overview</p>
             <h2>How can navigation apps be more inclusive?</h2>
-            <p className="cp-l">Our goal: design a navigation app for adults with Level 1 ASD that supports independence and lowers anxiety, in 6 weeks.</p>
+            <p className="cp-l">Our goal: design a navigation app for adults with Level 1 ASD that supports independence and lowers anxiety.</p>
             <Trio items={[
               ['Understand', 'Interviews with 4 users and 1 expert, plus papers and documentaries.'],
               ['Concept', 'Three ideas explored. AR navigation won.'],
               ['Test and iterate', 'Users tried the prototype. We shipped two improvements.'],
             ]} />
             <h3>Problem: maps assume everyone reads space the same way.</h3>
-            <p className="cp-l">2D maps feel abstract when spatial concepts are hard, and reroutes or missed turns trigger anxiety. Together they limit independence.</p>
+            <p className="cp-l">Traditional 2D maps can be difficult to understand, especially for people who struggle with spatial awareness. Unexpected route changes and missed turns can also create stress and anxiety, making independent navigation challenging.</p>
             <Img src={problem} alt="Problem statement" style={{ margin: '12px 0' }} />
             <More>ASD prevalence in the US has risen 178% since 2000. Individuals on the spectrum need a reliable, accessible way to navigate, but traditional apps fail to accommodate their needs, which hampers mobility and independence.</More>
             <h3>Opportunity: independence and consistency.</h3>
             <p className="cp-l">Two core values from our research shaped every decision.</p>
             <Trio items={[
-              ['Independence', 'Make their own choices and build confidence without relying on others.'],
-              ['Consistency', 'Routines give structure and predictability, which lower anxiety.'],
-              ['A real gap', 'Brain Power (AR) and Floreo (VR) are therapy tools. Neither helps people get around town.'],
+              ['Independence', 'Empowers individuals to make independent decisions, navigate with confidence, and rely less on assistance from others.'],
+              ['Consistency', 'Familiar routines create a sense of structure and predictability, helping reduce anxiety and make everyday navigation more comfortable.'],
+              ['A real gap', 'Brain Power (AR) and Floreo (VR) focus on therapy and skill-building rather than helping individuals with ASD navigate real-world environments independently.'],
             ]} />
           </section>
 
           <section className="cp-sec" id="solution">
             <p className="cp-eb">Solution</p>
             <h2>Introducing ClearPath: an AR guide that helps you navigate town safely.</h2>
-            <p className="cp-l">Instead of a 2D overview, it gives an augmented view with visual cues throughout the trip and highlights street signs and traffic signals.</p>
-            <More>ClearPath is a mobile app that aims to make individuals with ASD self-reliant and independent.</More>
+            <p className="cp-l">Instead of relying on traditional 2D maps, ClearPath uses augmented reality to provide real-time visual guidance, highlighting important landmarks, street signs, and traffic signals along the way.</p>
+            <p className="cp-l">ClearPath is a mobile navigation app designed to help individuals with ASD navigate unfamiliar environments with greater confidence, independence, and ease.</p>
             <iframe className="cp-video" src="https://www.youtube-nocookie.com/embed/OuEwRlwlB58" title="ClearPath product walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
-            <p className="cp-cap">A walkthrough of ClearPath, from onboarding to AR navigation.</p>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', marginTop: 28 }}>
               <Img src={home} alt="ClearPath home screen" phone /><Img src={arGif} alt="AR navigation view" phone /><Img src={notes} alt="Trip notes screen" phone />
             </div>
@@ -123,10 +122,10 @@ export default function ClearPathPage() {
             <Img src={themes} alt="Three themes of the final design" style={{ margin: '12px 0' }} />
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(2,minmax(0,260px))', justifyContent: 'space-between', gap: '40px 20px' }}>
               {([
-                [onb, 'Personalize', 'Toggle sensory filters and add peers for location sharing. The UI stays minimal to avoid overstimulation.'],
-                [sched, 'Plan ahead', 'Schedule days and trips for predictability. See key info for the chosen date and time.'],
-                [arGif, 'Navigate in AR', 'Choose a route by area footfall. AR cues guide the trip, and saved notes add comfort.'],
-                [notes, 'Capture moments', 'Save trip notes as text, photo, or audio to recognize landmarks next time.'],
+                [onb, 'Personalize', 'Customize sensory settings and share locations with trusted peers. A simple, minimal interface helps reduce visual clutter and prevent sensory overload.'],
+                [sched, 'Plan ahead', 'Plan daily routines and upcoming trips in advance to create a sense of predictability. View important travel details for any selected date and time.'],
+                [arGif, 'Navigate in AR', 'Choose routes based on footfall. Follow real-time AR guidance and access saved notes for a more familiar and comfortable journey.'],
+                [notes, 'Capture moments', 'Save trip notes as text, photos, or audio to remember familiar landmarks and make future journeys easier.'],
               ] as const).map(([ph, h, p]) => (
                 <div className="cp-fl" key={h}><Img src={ph} alt={h} phone /><h4>{h}</h4><p>{p}</p></div>
               ))}

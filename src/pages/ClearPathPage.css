@@ -7,7 +7,7 @@
 .cp-top b { color: #1A1A1A; font-weight: 500; }
 .cp-hero { max-width: 1160px; margin: 0 auto; padding: 48px 24px 40px; box-sizing: border-box; }
 .cp-chip { display: inline-block; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: #E9E9E9; color: #4A4A4A; }
-.cp-pg h1 { font-size: clamp(40px, 6.5vw, 76px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 20px 0 32px; max-width: 900px; }
+.cp-pg h1 { font-size: clamp(40px, 6.5vw, 76px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 20px 0 32px; }
 .cp-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; font-size: 15px; max-width: 820px; }
 .cp-meta span { display: block; font-size: 12px; color: #6B6B6B; margin-bottom: 2px; }
 .cp-lay { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 64px; box-sizing: border-box; }
@@ -16,7 +16,7 @@
 .cp-toc a:hover { color: #1A1A1A; }
 .cp-main { max-width: 820px; }
 .cp-sec { padding: 72px 0 8px; border-bottom: 0; }
-.cp-eb { font-size: 13px; font-weight: 500; color: #7B4B5C; margin: 0 0 14px; }
+.cp-pg .cp-eb { font-size: 13px; font-weight: 500; color: inherit; margin: 0 0 16px; }
 .cp-pg h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.14; letter-spacing: -.025em; font-weight: 600; margin: 0 0 16px; }
 .cp-pg h3 { font-size: 24px; line-height: 1.25; letter-spacing: -.015em; font-weight: 600; margin: 48px 0 12px; }
 .cp-pg p.cp-l { font-size: 18px; color: #4A4A4A; margin: 0 0 16px; max-width: 700px; }
