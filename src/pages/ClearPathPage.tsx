@@ -184,26 +184,25 @@ export default function ClearPathPage() {
               ['4.5:1+ contrast', 'Color sensitivity can trigger anxiety, so all text meets this ratio.'],
               ['Glassmorphism', 'A light, soft style during navigation reduces visual strain.'],
             ]} />
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
-              <Img src={palette} alt="Color palette and type" /><Img src={ui} alt="Design principles" />
-            </div>
+            <Img src={palette} alt="Color palette and type" style={{ margin: '28px 0' }} />
+            <Img src={ui} alt="Design principles" style={{ margin: '28px 0' }} />
           </section>
 
           <section className="cp-sec" id="testing">
             <p className="cp-eb">Testing</p>
             <h2>Users tried it, and told us what to fix.</h2>
             <p className="cp-l">First-time users tested the prototype. We acted on two pieces of feedback.</p>
-            <h3>Insight 1: users want options.</h3>
-            <p className="cp-l">We added alternate routes so users can choose how to reach a destination.</p>
-            <Img src={alt} alt="Alternate routes screen" phone style={{ maxWidth: 320 }} />
-            <h3>Insight 2: buildings are distracting.</h3>
-            <p className="cp-l">A toggle view defocuses surroundings with monotone overlays, so users can focus on the task at hand.</p>
-            <Img src={toggle} alt="Toggle view screen" phone style={{ maxWidth: 320 }} />
+            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(2,minmax(0,260px))', justifyContent: 'space-between', gap: '40px 20px' }}>
+              <div className="cp-fl"><Img src={alt} alt="Alternate routes screen" phone /><h4>Insight 1: users want options.</h4><p>We added alternate routes so users can choose how to reach a destination.</p></div>
+              <div className="cp-fl"><Img src={toggle} alt="Toggle view screen" phone /><h4>Insight 2: buildings are distracting.</h4><p>A toggle view defocuses surroundings with monotone overlays, so users can focus on the task at hand.</p></div>
+            </div>
             <h3>Watch users try it for the first time.</h3>
-            <video className="cp-video" src={testvid} aria-label="Users trying ClearPath for the first time" controls playsInline preload="metadata" style={{ maxWidth: 360, aspectRatio: '506 / 888' }} />
-            <div className="cp-call">
-              “You’re telling me, this app right here can like tell when there’s no cars and tell you to go? This is like something out of Harry Potter! Wow, this is cool!”
-              <small>First-time tester</small>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 32, marginTop: 28 }}>
+              <video className="cp-video" src={testvid} aria-label="Users trying ClearPath for the first time" controls playsInline preload="metadata" style={{ maxWidth: 360, aspectRatio: '506 / 888', margin: 0, flex: '0 0 auto', width: '100%' }} />
+              <div className="cp-call" style={{ margin: 0, flex: "1 1 260px" }}>
+                “You’re telling me, this app right here can like tell when there’s no cars and tell you to go? This is like something out of Harry Potter! Wow, this is cool!”
+                <small>First-time tester</small>
+              </div>
             </div>
           </section>
 
