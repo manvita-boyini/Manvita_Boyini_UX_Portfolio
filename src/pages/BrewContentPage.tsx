@@ -125,7 +125,7 @@ export default function BrewContentPage() {
             <p className="cp-eb">Wireframing</p>
             <h2>Wireframes validated user flows and functionality before moving into visual design.</h2>
             <p className="cp-l">Without research to validate assumptions, wireframes were the main tool for deciding whether a flow was ready for high fidelity. They went through several sprint iterations, reviewed with PMs and engineers to catch structural issues early.</p>
-            <Img src={wireframes} alt="Wireframe flows" style={{ margin: '24px 0' }} />
+            <Img src={wireframes} alt="Home screen wireframe" style={{ margin: '24px 0' }} />
           </section>
 
           <section className="cp-sec" id="final">
