@@ -22,8 +22,8 @@ const toc = [
 const Img = ({ src, alt }: { src: string; alt: string }) => (
   <img className="cp-img" src={src} alt={alt} loading="lazy" />
 )
-const Trio = ({ items }: { items: Item[] }) => (
-  <div className="cp-trio">
+const Trio = ({ items, cols }: { items: Item[]; cols?: number }) => (
+  <div className="cp-trio" style={cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined}>
     {items.map(([h, p]) => (
       <div className="cp-mi" key={h}><h4>{h}</h4><p>{p}</p></div>
     ))}
@@ -82,7 +82,7 @@ export default function SlackAiPage() {
             <p className="cp-eb">Process</p>
             <h2>Four phases: Explore, Speculate, Ideate, Prototype.</h2>
             <p className="cp-l">We didn't have access to Slack AI yet, so we used speculative methods to anticipate problems before they happened.</p>
-            <Trio items={[
+            <Trio cols={2} items={[
               ['Explore', 'Analyzed AI and data privacy trends in educational tools.'],
               ['Speculate', '“Black Mirror” brainstorming of worst-case futures.'],
               ['Ideate', 'Turned scenarios into speculative concepts and paper prototypes.'],
@@ -101,10 +101,11 @@ export default function SlackAiPage() {
               ['Monitoring', 'Some platforms explore AI to monitor student engagement.'],
               ['Compliance', 'All follow GDPR and CCPA privacy guidelines.'],
             ]} />
+            <p className="cp-l">Then we looked into how Salesforce goes about integrating AI into its products.</p>
             <Img src={principles} alt="Salesforce Trusted AI Principles" />
             <h3>Black Mirror brainstorming exposed risks early.</h3>
-            <p className="cp-l">We imagined extreme, worst-case scenarios for how Slack AI could affect students. That surfaced risks like biased feedback, over-reliance on AI for learning, and privacy issues.</p>
-            <More>We then organized scenarios into a futures cone diagram, mapping possible, plausible, and probable outcomes. That showed us the paths AI might take in schools and where to intervene before problems arise.</More>
+            <p className="cp-l">We explored worst-case scenarios to understand how Slack AI could impact students, identifying risks such as biased feedback, over-reliance on AI, and data privacy concerns.</p>
+            <More>We mapped these scenarios using a futures cone to explore possible, plausible, and probable outcomes, helping us identify potential risks and opportunities to address them early.</More>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
               <Img src={blackmirror} alt="Black Mirror brainstorming scenarios" />
               <Img src={futurescone} alt="Futures cone diagram" />
