@@ -21,7 +21,7 @@ const PROTOTYPE_URL =
   'https://www.figma.com/proto/lOdl3CPZshcwHcEKzYKPBH/Capstone?node-id=555-854&t=zr7De6tjE55KyiCL-1&scaling=scale-down&content-scaling=fixed&page-id=501%3A7&starting-point-node-id=555%3A854&show-proto-sidebar=1'
 const toc = [
   ['overview', 'Overview'], ['frame', 'Design frame'], ['research', 'Research'],
-  ['games', 'Three games'], ['story', 'Scribby story'], ['reflection', 'Reflection'],
+  ['games', 'Three games'], ['story', 'Scribby story'], ['testing', 'User testing'], ['reflection', 'Reflection'],
 ]
 /** trim: percent of the image width that is empty canvas on its left, pulled outside the column so artwork aligns with the text. */
 const Ph = ({ label, src, maxWidth, trim }: { label: string; src: string; maxWidth?: number | string; trim?: number }) => (
@@ -175,6 +175,16 @@ export default function ScribblePetPage() {
             <p style={{ margin: '8px 0 0' }}>
               <a className="cp-btn" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">Try the prototype →</a>
             </p>
+          </section>
+
+          <section className="cp-sec" id="testing">
+            <p className="cp-eb">User testing</p>
+            <h2>Feedback from the users</h2>
+            <Trio items={[
+              ['1 · Study it over time', 'A long-term observational study might help better analyze the impact of this game.'],
+              ['2 · More drawing games', 'Adding more drawing-based games would help users move on to the next stage of mastering the tablet.'],
+              ['3 · More detailed analytics', "The user analytics could be more detailed. Users would like to see where exactly they're going wrong and how to improve it."],
+            ]} />
           </section>
 
           <section className="cp-sec" id="reflection">
