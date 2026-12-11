@@ -80,6 +80,7 @@ export const projects: Project[] = [
     },
     flip: true,
     ctaLabel: 'Read more',
+    href: '#/projects/ai-marketing-tool',
   },
   {
     slug: 'scribble-pet',

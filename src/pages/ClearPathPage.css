@@ -45,3 +45,7 @@
 .cp-img { display: block; width: 100%; height: auto; border-radius: 0; background: transparent; }
 .cp-fl .cp-img { border-radius: 0; }
 .cp-img.cp-phone { aspect-ratio: 9 / 19; object-fit: contain; border-radius: 0; }
+.cp-pg .cp-btn { display: inline-flex; align-items: center; background: #1A1A1A; color: #fff; font-weight: 500; font-size: 15px; padding: 12px 22px; border-radius: 999px; text-decoration: none; min-height: 44px; box-sizing: border-box; }
+.cp-pg .cp-btn:hover { background: #7B4B5C; }
+.cp-pg.bc h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; }
+.cp-pg.bc .cp-more { max-width: none; }

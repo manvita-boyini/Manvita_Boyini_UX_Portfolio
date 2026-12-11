@@ -7,6 +7,7 @@ import DesignPhilosophy from './components/DesignPhilosophy'
 import ClosingBand from './components/ClosingBand'
 import Footer from './components/Footer'
 import ClearPathPage from './pages/ClearPathPage'
+import BrewContentPage from './pages/BrewContentPage'
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash)
@@ -19,8 +20,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   const onClearPath = route === '#/projects/clearpath'
-  useEffect(() => (onClearPath ? undefined : initParallax()), [onClearPath])
+  const onBrew = route === '#/projects/ai-marketing-tool'
+  useEffect(() => (onClearPath || onBrew ? undefined : initParallax()), [onClearPath, onBrew])
   if (onClearPath) return <ClearPathPage />
+  if (onBrew) return <BrewContentPage />
   return (
     <div className="wrap">
       <Nav />
