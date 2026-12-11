@@ -9,6 +9,7 @@ import Footer from './components/Footer'
 import ClearPathPage from './pages/ClearPathPage'
 import BrewContentPage from './pages/BrewContentPage'
 import SlackAiPage from './pages/SlackAiPage'
+import ScribblePetPage from './pages/ScribblePetPage'
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash)
@@ -23,10 +24,12 @@ export default function App() {
   const onClearPath = route === '#/projects/clearpath'
   const onBrew = route === '#/projects/ai-marketing-tool'
   const onSlack = route === '#/projects/safety-in-slack-ai'
-  useEffect(() => (onClearPath || onBrew || onSlack ? undefined : initParallax()), [onClearPath, onBrew, onSlack])
+  const onScribble = route === '#/projects/scribble-pet'
+  useEffect(() => (onClearPath || onBrew || onSlack || onScribble ? undefined : initParallax()), [onClearPath, onBrew, onSlack, onScribble])
   if (onClearPath) return <ClearPathPage />
   if (onBrew) return <BrewContentPage />
   if (onSlack) return <SlackAiPage />
+  if (onScribble) return <ScribblePetPage />
   return (
     <div className="wrap">
       <Nav />

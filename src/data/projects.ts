@@ -93,6 +93,7 @@ export const projects: Project[] = [
       'An interactive game that helps artists learn a Wacom tablet, building muscle memory so the move into digital art feels less awkward.',
     image: { src: scribblePet, alt: 'Scribble Pet game demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
+    href: '#/projects/scribble-pet',
   },
   {
     slug: 'promisepath',
