@@ -8,6 +8,7 @@ import ClosingBand from './components/ClosingBand'
 import Footer from './components/Footer'
 import ClearPathPage from './pages/ClearPathPage'
 import BrewContentPage from './pages/BrewContentPage'
+import SlackAiPage from './pages/SlackAiPage'
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash)
@@ -21,9 +22,11 @@ export default function App() {
   }, [])
   const onClearPath = route === '#/projects/clearpath'
   const onBrew = route === '#/projects/ai-marketing-tool'
-  useEffect(() => (onClearPath || onBrew ? undefined : initParallax()), [onClearPath, onBrew])
+  const onSlack = route === '#/projects/safety-in-slack-ai'
+  useEffect(() => (onClearPath || onBrew || onSlack ? undefined : initParallax()), [onClearPath, onBrew, onSlack])
   if (onClearPath) return <ClearPathPage />
   if (onBrew) return <BrewContentPage />
+  if (onSlack) return <SlackAiPage />
   return (
     <div className="wrap">
       <Nav />

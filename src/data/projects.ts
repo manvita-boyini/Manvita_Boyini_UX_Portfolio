@@ -63,6 +63,7 @@ export const projects: Project[] = [
       'Speculative design exploring privacy challenges in Slack AI for students, an important but overlooked user group, with privacy-conscious, trustworthy solutions.',
     image: { src: slackAi, alt: 'Safety in Slack AI demo', width: 1920, height: 1080 },
     ctaLabel: 'Read more',
+    href: '#/projects/safety-in-slack-ai',
   },
   {
     slug: 'ai-marketing-tool',
