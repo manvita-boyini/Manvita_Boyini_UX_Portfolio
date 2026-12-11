@@ -134,6 +134,7 @@ export default function BrewContentPage() {
             <h3>Getting creators to their first export, faster.</h3>
             <p className="cp-l">The original creation process involved too many steps and unnecessary decisions. I simplified it into one streamlined flow, taking creators from entering a prompt to receiving their generated content with fewer clicks and less navigation.</p>
             <p className="cp-l">Since audience profiles directly influence content quality, I also made onboarding shorter and more guided, helping creators set up their profiles quickly and get to content creation sooner.</p>
+            <Img src={productDemo} alt="Home screen" style={{ margin: '24px 0' }} />
             <h3>Version history as a creative safety net.</h3>
             <p className="cp-l">Generation is exploratory, so creators shouldn't fear losing a good version. The history view lets them compare all previous iterations alongside the current one.</p>
             <p className="cp-l">AI-generated content carries a trust gap. The preview screen renders content as it will appear once posted, closing the loop between generation and publishing.</p>
