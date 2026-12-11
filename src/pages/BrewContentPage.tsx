@@ -136,11 +136,11 @@ export default function BrewContentPage() {
             <p className="cp-l">Since audience profiles directly influence content quality, I also made onboarding shorter and more guided, helping creators set up their profiles quickly and get to content creation sooner.</p>
             <Img src={productDemo} alt="Home screen" style={{ margin: '24px 0' }} />
             <h3>Version history as a creative safety net.</h3>
-            <p className="cp-l">Generation is exploratory, so creators shouldn't fear losing a good version. The history view lets them compare all previous iterations alongside the current one.</p>
-            <p className="cp-l">AI-generated content carries a trust gap. The preview screen renders content as it will appear once posted, closing the loop between generation and publishing.</p>
+            <p className="cp-l">Content generation is an iterative process, so creators need the freedom to experiment without losing previous versions. The history view keeps all iterations accessible, allowing creators to compare earlier versions with their latest output.</p>
+            <p className="cp-l">To build trust in AI-generated content, I designed a preview screen that shows exactly how posts will look when published, helping creators feel confident before sharing.</p>
             <Img src={creation} alt="Version history" style={{ margin: '24px 0' }} />
             <h3>One design system, two platforms.</h3>
-            <p className="cp-l">A Figma system built on variables, Auto Layout, and reusable components kept interaction patterns and visual language consistent across desktop and iOS, protecting task-completion parity.</p>
+            <p className="cp-l">I built a scalable Figma design system using variables, Auto Layout, and reusable components to maintain consistent visuals and interactions across desktop and iOS while ensuring a similar experience on both platforms.</p>
             <Img src={versions} alt="Desktop templates screen" style={{ margin: '24px 0' }} />
             <div style={{ display: 'flex', gap: 20, justifyContent: 'space-between', flexWrap: 'wrap', margin: '24px 0' }}>
               <Img src={ios1} alt="iOS screen" style={{ width: 'min(100%, 240px)' }} />
@@ -152,12 +152,10 @@ export default function BrewContentPage() {
             <p className="cp-eb">Reflection</p>
             <h2>What I learned</h2>
             <Trio items={[
-              ['Metric literacy has limits', "KPIs taught me to turn business goals into design decisions fast, but I couldn't see why users behaved as they did."],
-              ['Sole designer, own your checkpoints', 'I moved between IA, prototyping, and pixel-level consistency daily, so I built my own reviews against the KPI and edge cases.'],
-              ['A design system is communication', 'Consistency across desktop and iOS gave PMs and engineers a shared reference for quick decisions.'],
+              ['Metric literacy has limits', "Working with product KPIs strengthened my ability to translate business goals into design decisions. It also taught me the importance of balancing quantitative metrics with qualitative user research to create more informed, user-centered experiences."],
+              ['Sole designer, own your checkpoints', 'Owning the design process end-to-end strengthened my ability to adapt across strategy, prototyping, and visual design. It also taught me to build in regular checkpoints, validate decisions against project goals, and independently evaluate edge cases.'],
+              ['A design system is communication', 'Building a scalable design system taught me that consistency goes beyond visuals. It creates a shared reference for designers, engineers, and PMs, making cross-platform collaboration and decision-making faster and easier.'],
             ]} />
-            <h3>What's next</h3>
-            <p className="cp-l">Pair quantitative targets with qualitative insight. On future KPI-driven projects I'll push for lightweight research, like quick usability tests.</p>
           </section>
         </main>
       </div>
