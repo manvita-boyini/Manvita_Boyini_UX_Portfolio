@@ -41,7 +41,7 @@ export default function BrewContentPage() {
   return (
     <div className="cp-pg bc">
       <div className="cp-top">
-        <span><a href="#projects" onClick={toHome}>Projects</a> / <b>BrewContent</b></span>
+        <span><a href="#projects" onClick={toHome}>Projects</a> / <b>AI Marketing Tool</b></span>
         <span>Manvita Boyini</span>
       </div>
       <header className="cp-hero">
