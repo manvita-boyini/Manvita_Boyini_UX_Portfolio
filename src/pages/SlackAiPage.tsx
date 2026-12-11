@@ -1,5 +1,17 @@
 import type { MouseEvent, ReactNode } from 'react'
 import slackAi from '../assets/images/slack4.mp4'
+import process from '../assets/images/slackai/process.png'
+import principles from '../assets/images/slackai/principles.png'
+import blackmirror from '../assets/images/slackai/blackmirror.png'
+import futurescone from '../assets/images/slackai/futurescone.png'
+import affinity from '../assets/images/slackai/affinity.png'
+import alert1 from '../assets/images/slackai/alert1.png'
+import alert2 from '../assets/images/slackai/alert2.png'
+import report from '../assets/images/slackai/report.png'
+import flagged from '../assets/images/slackai/flagged.png'
+import chat from '../assets/images/slackai/chat.png'
+import summaries from '../assets/images/slackai/summaries.png'
+import transparency from '../assets/images/slackai/transparency.png'
 import './ClearPathPage.css'
 // Reuses the cp- styles from ClearPathPage.css so all case studies share one layout.
 type Item = [string, string]
@@ -7,9 +19,8 @@ const toc = [
   ['overview', 'Overview'], ['process', 'Process'], ['research', 'Research'], ['validation', 'Validation'],
   ['concepts', 'Concepts'], ['impact', 'Impact'], ['reflection', 'Reflection'],
 ]
-/** PLACEHOLDER: swap for an <img> once the artwork is exported. */
-const Ph = ({ label, ratio }: { label: string; ratio: string }) => (
-  <div className="cp-ph" role="img" aria-label={label} style={{ aspectRatio: ratio }}>{label}</div>
+const Img = ({ src, alt }: { src: string; alt: string }) => (
+  <img className="cp-img" src={src} alt={alt} loading="lazy" />
 )
 const Trio = ({ items }: { items: Item[] }) => (
   <div className="cp-trio">
@@ -19,7 +30,7 @@ const Trio = ({ items }: { items: Item[] }) => (
   </div>
 )
 const More = ({ children }: { children: ReactNode }) => (
-  <details className="cp-more"><summary>Read the full details</summary><p>{children}</p></details>
+  <p className="cp-l">{children}</p>
 )
 export default function SlackAiPage() {
   const toHome = (e: MouseEvent) => {
@@ -56,9 +67,9 @@ export default function SlackAiPage() {
           <section className="cp-sec" id="overview" style={{ paddingTop: 8 }}>
             <p className="cp-eb">Overview</p>
             <h2>How can Slack AI prioritize trust, privacy, and control for students?</h2>
-            <p className="cp-l">Schools are adopting AI tools fast, but students often don't know how their data is collected, stored, or used, and many institutions lack clear AI guidelines.</p>
-            <p className="cp-l">Guided by Salesforce's principles of safety, transparency, and relevance, we used speculative design to find privacy vulnerabilities and give students more control over their data.</p>
-            <div className="cp-call">Impact: selected to share with Salesforce as a reference for future exploration. Design leadership responded positively to the forward-looking direction.</div>
+            <p className="cp-l">Schools are rapidly adopting AI tools, but students often lack clarity on how their personal data is collected, stored, and used. Many institutions also lack clear guidelines for responsible AI use.</p>
+            <p className="cp-l">Using Salesforce's principles of safety, transparency, and relevance, we explored potential privacy risks through speculative design and developed concepts that give students greater visibility and control over their data.</p>
+            <div className="cp-call">Impact: Selected for presentation to Salesforce as a reference for future exploration, receiving positive feedback from design leadership for its forward-thinking approach.</div>
             <h3>Why Slack?</h3>
             <Trio items={[
               ['A gap in the portfolio', 'Most Salesforce products serve working professionals, leaving students underserved.'],
@@ -77,7 +88,7 @@ export default function SlackAiPage() {
               ['Ideate', 'Turned scenarios into speculative concepts and paper prototypes.'],
               ['Prototype', 'Wizard of Oz testing with students, then refined concepts.'],
             ]} />
-            <Ph label="Process diagram" ratio="21 / 8" />
+            <Img src={process} alt="Design process diagram" />
           </section>
           <section className="cp-sec" id="research">
             <p className="cp-eb">Research</p>
@@ -90,13 +101,13 @@ export default function SlackAiPage() {
               ['Monitoring', 'Some platforms explore AI to monitor student engagement.'],
               ['Compliance', 'All follow GDPR and CCPA privacy guidelines.'],
             ]} />
-            <Ph label="How Salesforce integrates AI into its products" ratio="16 / 8" />
+            <Img src={principles} alt="Salesforce Trusted AI Principles" />
             <h3>Black Mirror brainstorming exposed risks early.</h3>
             <p className="cp-l">We imagined extreme, worst-case scenarios for how Slack AI could affect students. That surfaced risks like biased feedback, over-reliance on AI for learning, and privacy issues.</p>
             <More>We then organized scenarios into a futures cone diagram, mapping possible, plausible, and probable outcomes. That showed us the paths AI might take in schools and where to intervene before problems arise.</More>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
-              <Ph label="Black Mirror scenarios" ratio="16 / 9" />
-              <Ph label="Futures cone diagram" ratio="16 / 9" />
+              <Img src={blackmirror} alt="Black Mirror brainstorming scenarios" />
+              <Img src={futurescone} alt="Futures cone diagram" />
             </div>
           </section>
           <section className="cp-sec" id="validation">
@@ -104,7 +115,7 @@ export default function SlackAiPage() {
             <h2>Wizard of Oz testing showed which fears students actually had.</h2>
             <p className="cp-l">Without Slack AI access, we used paper prototypes to simulate our risk scenarios with students who use Slack for coursework discussions.</p>
             <p className="cp-l">We clustered their feedback with affinity mapping and focused on the concerns that came up most often and felt most important.</p>
-            <Ph label="Affinity map and conclusions" ratio="16 / 9" />
+            <Img src={affinity} alt="Affinity map conclusions: seven student concerns" />
           </section>
           <section className="cp-sec" id="concepts">
             <p className="cp-eb">Final concepts</p>
@@ -113,19 +124,24 @@ export default function SlackAiPage() {
             <p className="cp-l">Gently flags messages that may contain personal or sensitive information, like health details or identifiers, before they're shared. It supports Salesforce's Responsible AI principles without interrupting the conversation.</p>
             <p className="cp-l">Students create their own alerts by setting keyword triggers for their projects. Because they set them up, they're more likely to engage.</p>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
-              {[1, 2, 3, 4].map(n => <Ph key={n} label={`Alert flow ${n}`} ratio="8 / 5" />)}
+              <Img src={alert1} alt="Privacy alert shown above the message composer" />
+              <Img src={alert2} alt="Menu for enabling alerts and creating custom alerts" />
             </div>
             <h3>Concept 2: Transparency in AI's bias moderation</h3>
             <p className="cp-l">AI doesn't always grasp context, cultural nuance, or language variation, so it can flag content that isn't truly sensitive. This concept explains why something was flagged, which sets realistic expectations and builds trust in line with Salesforce's Transparent AI principle.</p>
             <More>Example: if two students discuss the history of US colonialism, the AI might mark it “sensitive” without understanding the context. Users can see why their comment was flagged.</More>
+            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
+              <Img src={flagged} alt="Dialog explaining why a message was flagged" />
+              <Img src={report} alt="Dialog for reporting a wrong flag" />
+            </div>
             <h3>Concept 3: Misinterpretation</h3>
+            <Img src={chat} alt="Class chat where a student and professor tease each other" />
             <div className="cp-call">A student and professor were teasing each other in a class chat. An AI summarized it as the professor feeling hurt and the student responding dismissively.<small>A real example from one of our Slack channels.</small></div>
             <p className="cp-l">AI can easily misread tone and intent. We let users set a channel engagement style, such as relaxed, so summaries keep nuance, context, and humor. A relaxed setting changed the summary to match the playful exchange.</p>
             <p className="cp-l">We also proposed an alert that explains AI's limits with sarcasm and context, to reduce misunderstandings.</p>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
-              <Ph label="Summary without tone" ratio="8 / 5" />
-              <Ph label="Engagement style setting" ratio="8 / 5" />
-              <Ph label="Summary with relaxed tone" ratio="8 / 5" />
+              <Img src={summaries} alt="AI summary without context compared with a summary using a relaxed tone" />
+              <Img src={transparency} alt="AI Transparency alert explaining limits with sarcasm and context" />
             </div>
             <h3>Future scope</h3>
             <Trio items={[
