@@ -134,8 +134,8 @@ export default function ClearPathPage() {
 
           <section className="cp-sec" id="research">
             <p className="cp-eb">Research</p>
-            <h2>We interviewed 5 people and studied what exists today.</h2>
-            <p className="cp-l">We scoped to ASD Level 1: high-functioning, mobile, and living with learning disabilities. We asked about daily navigation, the apps people use, and the tricks that help.</p>
+            <h2>We interviewed 5 people and analyzed existing trends</h2>
+            <p className="cp-l">We focused on individuals with Level 1 ASD who navigate independently but may face learning challenges. We explored their daily travel experiences, navigation tools, and strategies they use to find their way.</p>
             <Img src={process} alt="Double Diamond design process" style={{ margin: '28px 0' }} />
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}>
               <Img src={int1a} alt="Interview with a user" style={{ aspectRatio: '16 / 10', objectFit: 'cover' }} />
@@ -152,19 +152,19 @@ export default function ClearPathPage() {
             <Img src={needs} alt="User needs diagram" style={{ margin: '28px auto', maxWidth: 660 }} />
             <h3>Market analysis: therapy tools, not travel tools.</h3>
             <Trio items={[
-              ['Brain Power', 'Empowered Brain runs on AR smart glasses with real-time feedback for social skills.'],
-              ['Floreo', 'VR therapy modules for social communication, daily living, and vocational skills.'],
-              ['Our gap', 'Everyday navigation in the real world.'],
+              ['Brain Power', 'Empowered Brain uses AR smart glasses to provide real-time feedback and support for developing social skills.'],
+              ['Floreo', 'Offers VR-based therapy to help individuals develop social communication, everyday living, and workplace skills.'],
             ]} />
+            <div className="cp-mi cp-gap"><h4>Our gap</h4><p>Everyday navigation in the real world.</p></div>
           </section>
 
           <section className="cp-sec" id="concepts">
             <p className="cp-eb">Concepts</p>
             <h2>Three concepts, one direction.</h2>
             <div className="cp-g" style={{ gridTemplateColumns: '1fr' }}>
-              <div className="cp-mi"><h4>1 · Practice game</h4><p>How might we build repeatable routines that bring predictability? Practice daily tasks like cooking, laundry, and shopping. <b>Feedback:</b> use it to supplement traditional learning, not replace it.</p><Img src={c1} alt="Concept 1 storyboard" style={{ marginTop: 14 }} /></div>
-              <div className="cp-mi"><h4>2 · AR navigation (chosen)</h4><p>How might we address the spatial challenges of ASD? Audio and visual cues adapt to the scenario in small chunks. <b>Feedback:</b> busy places can overload senses, so settings must be adjustable.</p><Img src={c2} alt="Concept 2 storyboard" style={{ marginTop: 14 }} /></div>
-              <div className="cp-mi"><h4>3 · Trip journal</h4><p>How might we use visual cues to improve comprehension? Journal good and bad commute moments. <b>Feedback:</b> it helps recall routes. It became Trip Notes.</p><Img src={c3} alt="Concept 3 storyboard" style={{ marginTop: 14 }} /></div>
+              <div className="cp-mi"><h4>1 · Practice game</h4><p>The game lets users practice daily tasks like cooking, laundry, and grocery shopping, making errors and learning through repetition.<span className="cp-fb"><b>Feedback:</b> The game should be used as a supplement to traditional learning methods, rather than a replacement so that users can apply the skills they learn to real-life situations.</span></p><Img src={c1} alt="Concept 1 storyboard" style={{ marginTop: 14 }} /></div>
+              <div className="cp-mi"><h4>2 · AR navigation (chosen)</h4><p>The AR app guides users with ASD to their destination using audio and visual cues that adapt to the scenario, delivering information in small chunks to avoid overstimulation.<span className="cp-fb"><b>Feedback:</b> Sensory overload in busy or crowded environments should be considered. Users should have the ability to adjust settings or turn off certain features as needed.</span></p><Img src={c2} alt="Concept 2 storyboard" style={{ marginTop: 14 }} /></div>
+              <div className="cp-mi"><h4>3 · Trip journal (chosen)</h4><p>The app lets users journal good and bad moments from their commutes to learn their routes and avoid unpleasant ones.<span className="cp-fb"><b>Feedback:</b> This acts as a tool to track user experiences and emotions in a meaningful way. Users might find the app helpful in recalling paths or routes they have taken, especially in unfamiliar environments, which can help to reduce anxiety or stress.</span></p><Img src={c3} alt="Concept 3 storyboard" style={{ marginTop: 14 }} /></div>
             </div>
             <h3>Why AR navigation?</h3>
             <Trio items={[
