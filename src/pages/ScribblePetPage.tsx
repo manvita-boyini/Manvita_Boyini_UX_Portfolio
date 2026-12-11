@@ -1,5 +1,19 @@
 import type { MouseEvent, ReactNode } from 'react'
 import scribblePet from '../assets/images/scribble2.mp4'
+import designFrame1 from '../assets/images/scribble/design-frame-1.avif'
+import designFrame2 from '../assets/images/scribble/design-frame-2.avif'
+import astro from '../assets/images/scribble/astro.avif'
+import contextualInquiry from '../assets/images/scribble/contextual-inquiry-2.jpg'
+import findScribby from '../assets/images/scribble/find-scribby.gif'
+import gameFlow1 from '../assets/images/scribble/game-flow-1.avif'
+import gameFlow2 from '../assets/images/scribble/game-flow-2.avif'
+import game1 from '../assets/images/scribble/game-1.gif'
+import game2 from '../assets/images/scribble/game-2.gif'
+import game3 from '../assets/images/scribble/game-3.gif'
+import wacomPen from '../assets/images/scribble/wacom-pen.avif'
+import wacomTablet from '../assets/images/scribble/wacom-tablet.avif'
+import scribbyDry from '../assets/images/scribble/scribby-dry.gif'
+import scribbyJump from '../assets/images/scribble/scribby-jump.gif'
 import './ClearPathPage.css'
 // Reuses the cp- styles from ClearPathPage.css so all case studies share one layout.
 type Item = [string, string]
@@ -9,9 +23,9 @@ const toc = [
   ['overview', 'Overview'], ['frame', 'Design frame'], ['research', 'Research'],
   ['games', 'Three games'], ['story', 'Scribby story'], ['reflection', 'Reflection'],
 ]
-/** Placeholder until the image is exported into src/assets/images/scribble/. */
-const Ph = ({ label, ratio }: { label: string; ratio: string }) => (
-  <div className="cp-ph" style={{ aspectRatio: ratio }}>{label}</div>
+/** trim: percent of the image width that is empty canvas on its left, pulled outside the column so artwork aligns with the text. */
+const Ph = ({ label, src, maxWidth, trim }: { label: string; src: string; maxWidth?: number | string; trim?: number }) => (
+  <img className="cp-img" src={src} alt={label} loading="lazy" style={{ ...(maxWidth ? { maxWidth } : {}), ...(trim ? { marginLeft: `-${trim}%` } : {}) }} />
 )
 const Trio = ({ items }: { items: Item[] }) => (
   <div className="cp-trio">
@@ -20,15 +34,15 @@ const Trio = ({ items }: { items: Item[] }) => (
     ))}
   </div>
 )
-const Fig = ({ label, ratio, title, text }: { label: string; ratio: string; title: string; text: string }) => (
+const Fig = ({ label, src, title, text, maxWidth }: { label: string; src: string; title: string; text: string; maxWidth?: number }) => (
   <div className="cp-fl">
-    <Ph label={label} ratio={ratio} />
+    <Ph label={label} src={src} maxWidth={maxWidth} />
     <h4>{title}</h4>
     <p>{text}</p>
   </div>
 )
 const More = ({ children }: { children: ReactNode }) => (
-  <details className="cp-more"><summary>Read the full details</summary><p>{children}</p></details>
+  <p className="cp-l">{children}</p>
 )
 export default function ScribblePetPage() {
   const toHome = (e: MouseEvent) => {
@@ -88,8 +102,8 @@ export default function ScribblePetPage() {
             <div className="cp-call">How might we improve engagement by reducing the learning curve of a non-screen tablet for a first-time user?</div>
             <h3>My first frame was wrong, and feedback showed it.</h3>
             <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-              <Fig label="Design frame 1" ratio="1 / 1" title="Frame 1: a resource bank" text="A software aid that gathers tutorials for overwhelmed beginners. Feedback from Prof. Colin: it missed the core pain points and pulled the project into a different space." />
-              <Fig label="Design frame 2" ratio="1 / 1" title="Frame 2: the tablet itself" text="Users lack the skill to make art, but the real problem is understanding how the tablet works and staying motivated to learn it through repetition." />
+              <Fig label="Design frame 1" src={designFrame1} maxWidth={260} title="Frame 1: a resource bank" text="A software aid that gathers tutorials for overwhelmed beginners. Feedback from Prof. Colin: it missed the core pain points and pulled the project into a different space." />
+              <Fig label="Design frame 2" src={designFrame2} maxWidth={260} title="Frame 2: the tablet itself" text="Users lack the skill to make art, but the real problem is understanding how the tablet works and staying motivated to learn it through repetition." />
             </div>
           </section>
 
@@ -99,7 +113,7 @@ export default function ScribblePetPage() {
             <h3>Primary research: contextual inquiry</h3>
             <p className="cp-l">I watched 4 users (1 professional, 2 amateurs, 1 beginner) draw while thinking aloud, and asked about their background, skill level, and tools.</p>
             <p className="cp-l">I changed my plan after the first sessions. Most artists who started on Wacom had since moved to iPads, so each participant drew on a tablet, an iPad, and paper. That let them compare the three directly.</p>
-            <Ph label="Contextual inquiry photos" ratio="21 / 7" />
+            <Ph label="Contextual inquiry photos" src={contextualInquiry} />
             <p className="cp-cap">Contextual inquiry sessions</p>
             <h3>What I found</h3>
             <Trio items={[
@@ -117,13 +131,14 @@ export default function ScribblePetPage() {
               ['The pen', 'An electromagnetic grid powers a battery-free pen that reports position, pressure, and tilt in real time.'],
             ]} />
             <More>Screen mapping mimics drawing on paper, gives precise absolute positioning, adjusts by software, and reduces eye strain by letting users look at the screen. The pen's pressure sensitivity varies line thickness, opacity, and texture. Customizable buttons handle actions like undo, and the lightweight, battery-free design cuts hand fatigue.</More>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
-              <Ph label="How a Wacom tablet works" ratio="4 / 3" />
-              <Ph label="How a Wacom pen works" ratio="4 / 3" />
+            {/* Same two equal columns as the text above, so each image lines up with its text (trim is a percent of the column). Measured tablet bodies: 506/542px vs 415/582px wide, so the tablet image is 1/1.31 = 76.3% of its column to make both bodies render the same size. */}
+            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', alignItems: 'end' }}>
+              <Ph label="How a Wacom tablet works" src={wacomTablet} maxWidth="76.3%" trim={2.8} />
+              <Ph label="How a Wacom pen works" src={wacomPen} trim={2.7} />
             </div>
             <h3>Inspiration: learning through play</h3>
             <p className="cp-l">The PlayStation 5 ships with Astro's Playroom, a free game that teaches the controller's haptics and triggers through play. I imagined the same for a drawing tablet: a game that teaches the device, not drawing technique, and builds muscle memory.</p>
-            <Ph label="Astro's Playroom" ratio="16 / 6" />
+            <Ph label="Astro's Playroom" src={astro} />
             <Trio items={[
               ['Viola et al., 2021', 'Edugames boost motivation and cognitive skills like memory and problem-solving.'],
               ['Brett et al., 2022', 'An RPG-style game taught adult beginners musical notation through rote learning.'],
@@ -136,15 +151,15 @@ export default function ScribblePetPage() {
             <p className="cp-eb">Design</p>
             <h2>Three games, each teaching one tablet skill.</h2>
             <p className="cp-l">The games are adapted from ones people already know, so users keep their eyes on the screen instead of glancing down at the tablet. That builds muscle memory and eases the loss of hand-eye coordination.</p>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-              <Fig label="GIF: game idea 1" ratio="4 / 3" title="1 · Know the boundaries" text="A Whac-A-Mole-style game: tap targets across the screen to learn how far the tablet reaches." />
-              <Fig label="GIF: game idea 2" ratio="4 / 3" title="2 · Explore pressure" text="Press to move a blob to the endpoint. Pressure sets its speed and path, and its streaks show the stroke." />
-              <Fig label="GIF: game idea 3" ratio="4 / 3" title="3 · Combine both" text="A Flappy Bird-style game: pressure controls height while the pen steers around obstacles." />
+            <div className="cp-g" style={{ gridTemplateColumns: '1fr' }}>
+              <Fig label="GIF: game idea 1" src={game1} title="1 · Know the boundaries" text="A Whac-A-Mole-style game: tap targets across the screen to learn how far the tablet reaches." />
+              <Fig label="GIF: game idea 2" src={game2} title="2 · Explore pressure" text="Press to move a blob to the endpoint. Pressure sets its speed and path, and its streaks show the stroke." />
+              <Fig label="GIF: game idea 3" src={game3} title="3 · Combine both" text="A Flappy Bird-style game: pressure controls height while the pen steers around obstacles." />
             </div>
             <h3>Feedback changed the game flow.</h3>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-              <Fig label="Game flow 1" ratio="16 / 7" title="Flow 1: levels with gates" text="The game detects the device, sets difficulty from warm-up drawings, runs levels, and ends with a redraw and analysis. Feedback: blocking progress until a skill is mastered could cost motivation." />
-              <Fig label="Game flow 2" ratio="16 / 7" title="Flow 2: continuous play" text="I removed levels. A plotline carries users forward, they can fail as often as they like, and a final assessment points to what to replay." />
+            <div className="cp-g" style={{ gridTemplateColumns: '1fr' }}>
+              <Fig label="Game flow 1" src={gameFlow1} title="Flow 1: levels with gates" text="The game detects the device, sets difficulty from warm-up drawings, runs levels, and ends with a redraw and analysis. Feedback: blocking progress until a skill is mastered could cost motivation." />
+              <Fig label="Game flow 2" src={gameFlow2} title="Flow 2: continuous play" text="I removed levels. A plotline carries users forward, they can fail as often as they like, and a final assessment points to what to replay." />
             </div>
           </section>
 
@@ -152,10 +167,10 @@ export default function ScribblePetPage() {
             <p className="cp-eb">The story</p>
             <h2>Scribby, a pet that ties the skills together.</h2>
             <p className="cp-l">The player imagines being an artist working on a project. They trace images so the game can gauge their level. Then they hear a noise, go to look, and meet Scribby. The goal: catch him, give him a bath, and dry him.</p>
-            <div className="cp-g" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-              <Fig label="Find Scribby" ratio="4 / 3" title="Find Scribby" text="He hides around the scene. Finding him teaches how far a hand can move across the tablet, since it maps to the screen." />
-              <Fig label="Scribby Jump" ratio="4 / 3" title="Scribby Jump" text="He leaps from platform to platform to escape the shower. More pen pressure means a longer jump, so players learn to control it." />
-              <Fig label="Scribby Dry" ratio="4 / 3" title="Scribby Dry" text="Control the hairdryer with pressure. Press too hard and he runs away, so players combine both skills." />
+            <div className="cp-g" style={{ gridTemplateColumns: '1fr' }}>
+              <Fig label="Find Scribby" src={findScribby} title="Find Scribby" text="He hides around the scene. Finding him teaches how far a hand can move across the tablet, since it maps to the screen." />
+              <Fig label="Scribby Jump" src={scribbyJump} title="Scribby Jump" text="He leaps from platform to platform to escape the shower. More pen pressure means a longer jump, so players learn to control it." />
+              <Fig label="Scribby Dry" src={scribbyDry} title="Scribby Dry" text="Control the hairdryer with pressure. Press too hard and he runs away, so players combine both skills." />
             </div>
             <p style={{ margin: '8px 0 0' }}>
               <a className="cp-btn" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">Try the prototype →</a>
