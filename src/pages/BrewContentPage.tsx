@@ -53,7 +53,7 @@ export default function BrewContentPage() {
           <div><span>Scope</span>Product design<br />UI design</div>
           <div><span>My role</span>Led 0-to-1 design,<br />prototyped interactions</div>
         </div>
-        <video className="cp-video" src={cover} aria-label="BrewContent workspace" autoPlay muted loop playsInline preload="metadata" style={{ marginTop: 36 }} />
+        <video className="cp-video" src={cover} aria-label="BrewContent workspace" autoPlay muted loop playsInline preload="metadata" style={{ marginTop: 36, borderRadius: 0 }} />
       </header>
       <div className="cp-lay">
         <nav className="cp-toc" aria-label="On this page">
@@ -101,48 +101,43 @@ export default function BrewContentPage() {
               ['Preview before export', 'See exactly how a post renders on-platform, closing the loop to publishing.'],
             ]} />
             <More>Through journey mapping and task-flow analysis, I restructured the information architecture around these moments instead of tool-based silos. That reduces cognitive load and compresses a multi-tool, multi-step process into one path from idea to export.</More>
-            <Img src={productDemo} alt="BrewContent product walkthrough" style={{ marginTop: 20, borderRadius: 24 }} />
-            <p style={{ marginTop: 20 }}>
+            <Img src={productDemo} alt="BrewContent product walkthrough" style={{ marginTop: 24 }} />
+            <p style={{ marginTop: 24 }}>
               <a className="cp-btn" href="https://brewcontent.ai/" target="_blank" rel="noopener noreferrer">Visit the live site →</a>
             </p>
           </section>
 
           <section className="cp-sec" id="process">
             <p className="cp-eb">Design process</p>
-            <h2>With no existing user research, every flow was designed against a KPI.</h2>
-            <p className="cp-l">BrewContent grew from an internal marketing tool into a consumer product. I worked in Agile sprints with product managers and engineers, designing each flow around the metric it needed to move.</p>
+            <h2>Every user flow was designed around clear, measurable KPIs.</h2>
+            <p className="cp-l">BrewContent evolved from an internal marketing tool into a consumer-facing product. Working in Agile sprints with product managers and engineers, I designed user flows focused on driving measurable improvements across key product metrics.</p>
             <Trio items={[
               ['Define the KPI', 'Activation, retention, and platform engagement set the target for each flow.'],
               ['Prototype toward it', 'Interactive prototypes pressure-tested navigation and information architecture.'],
               ['Validate and refine', 'Cross-functional review, then post-launch data.'],
             ]} />
-            <div className="cp-call" style={{ background: '#4E3F72', color: '#fff' }}>Design principle: output should never feel generic. Every flow preserves the user's sense of identity and creative ownership, even as generation gets faster.</div>
-            <More>This iterative loop simplified multi-step flows and contributed to a 40% reduction in clicks across core tasks. To support the pace across desktop and iOS, I built a scalable Figma design system with variables, Auto Layout, and reusable components, so consistency and accessibility held up as flows were restructured sprint over sprint.</More>
             <Img src={kpi} alt="KPIs lead to actionable design" style={{ marginTop: 20 }} />
+            <More>This iterative loop simplified multi-step flows and contributed to a 40% reduction in clicks across core tasks. To support the pace across desktop and iOS, I built a scalable Figma design system with variables, Auto Layout, and reusable components, so consistency and accessibility held up as flows were restructured sprint over sprint.</More>
+            <div className="cp-call" style={{ background: '#4E3F72', color: '#fff' }}>Design principle: output should never feel generic. Every flow preserves the user's sense of identity and creative ownership, even as generation gets faster.</div>
           </section>
 
           <section className="cp-sec" id="wireframing">
             <p className="cp-eb">Wireframing</p>
-            <h2>Wireframes tested each flow's structure before any visual design.</h2>
+            <h2>Wireframes validated user flows and functionality before moving into visual design.</h2>
             <p className="cp-l">Without research to validate assumptions, wireframes were the main tool for deciding whether a flow was ready for high fidelity. They went through several sprint iterations, reviewed with PMs and engineers to catch structural issues early.</p>
-            <Trio items={[
-              ['Content generation', 'Prompt to generated output.'],
-              ['Version review', 'Compare iterations.'],
-              ['Audience profile setup', 'Guided, low-friction.'],
-            ]} />
-            <Img src={wireframes} alt="Wireframe flows" />
+            <Img src={wireframes} alt="Wireframe flows" style={{ margin: '24px 0' }} />
           </section>
 
           <section className="cp-sec" id="final">
             <p className="cp-eb">Final design</p>
             <h2>The final design focused on solving for these KPIs.</h2>
             <h3>Getting creators to their first export, faster.</h3>
-            <p className="cp-l">The initial flow had too many disconnected steps. I restructured creation into a single linear path, from prompt to generated output, and removed redundant navigation and decisions.</p>
-            <p className="cp-l">Audience profile data drives content quality, so setup is guided and low-friction instead of a long form. That lowers the chance a creator abandons setup before generating anything.</p>
-            <Img src={creation} alt="Creation flow" style={{ margin: '24px 0' }} />
+            <p className="cp-l">The original creation process involved too many steps and unnecessary decisions. I simplified it into one streamlined flow, taking creators from entering a prompt to receiving their generated content with fewer clicks and less navigation.</p>
+            <p className="cp-l">Since audience profiles directly influence content quality, I also made onboarding shorter and more guided, helping creators set up their profiles quickly and get to content creation sooner.</p>
             <h3>Version history as a creative safety net.</h3>
             <p className="cp-l">Generation is exploratory, so creators shouldn't fear losing a good version. The history view lets them compare all previous iterations alongside the current one.</p>
             <p className="cp-l">AI-generated content carries a trust gap. The preview screen renders content as it will appear once posted, closing the loop between generation and publishing.</p>
+            <Img src={creation} alt="Version history" style={{ margin: '24px 0' }} />
             <h3>One design system, two platforms.</h3>
             <p className="cp-l">A Figma system built on variables, Auto Layout, and reusable components kept interaction patterns and visual language consistent across desktop and iOS, protecting task-completion parity.</p>
             <Img src={versions} alt="Desktop templates screen" style={{ margin: '24px 0' }} />
